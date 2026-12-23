@@ -129,7 +129,7 @@
           {
             "name": "stillbirths",
             "type": "integer",
-            "description": "Babies born dead: after 28 weeks of pregnancy until 2004, after 22 weeks since. Blank from 2023."
+            "description": "Babies born dead: after 28 weeks of pregnancy until early 2004, after 22 weeks since. Blank from 2023."
           },
           {
             "name": "deaths",
@@ -169,12 +169,12 @@
           {
             "name": "emigrations",
             "type": "integer",
-            "description": "People registered as moving out of Denmark during the year (from 1928). The 1955 figure is corrected from Statistics Denmark's printed table; see the README."
+            "description": "People registered as moving out of Denmark during the year (from 1928). The 1955 figure is corrected to 26,770 from Statistics Denmark's printed table; the online table has 36,770."
           },
           {
             "name": "net_migration",
             "type": "integer",
-            "description": "Immigrations minus emigrations (from 1928). Calculated by DataHub."
+            "description": "Immigrations minus emigrations (from 1928). Calculated by DataHub, using the corrected emigrations for 1955."
           },
           {
             "name": "marriages",
