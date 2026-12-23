@@ -1,0 +1,1002 @@
+{
+  "name": "denmark-population",
+  "title": "Denmark Population, Births and Deaths since 1901",
+  "description": "Denmark had 73,000 babies in 1901 and 59,000 in 2025, though it now has more than twice as many people. Population, births, deaths, marriages, divorces, infant deaths and migration in Denmark for every year since 1901.",
+  "keywords": [
+    "Denmark population",
+    "population of Denmark by year",
+    "Denmark birth rate",
+    "Denmark fertility rate",
+    "births and deaths in Denmark",
+    "Denmark divorce rate",
+    "Denmark immigration",
+    "Danish demographics",
+    "Danmarks befolkning",
+    "fødsler og skilsmisser"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 (credit: Statistics Denmark)",
+      "path": "https://www.dst.dk/en/presse/kildeangivelse"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Denmark, StatBank table HISB3: Summary vital statistics",
+      "path": "https://www.statbank.dk/HISB3"
+    },
+    {
+      "title": "Statistics Denmark, StatBank table BEFOLK2: Population 1 January",
+      "path": "https://www.statbank.dk/BEFOLK2"
+    },
+    {
+      "title": "Statistics Denmark, StatBank table FOD33: Fertility rates",
+      "path": "https://www.statbank.dk/FOD33"
+    },
+    {
+      "title": "Statistics Denmark, Befolkningens Bevægelser 1960, table 39 (emigration in 1955)",
+      "path": "https://www.dst.dk/Site/Dst/Udgivelser/GetPubFile.aspx?id=19773&sid=folk1960"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "maxLagDays": 400,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "minRows": 126,
+      "resources": {
+        "population": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "population",
+      "path": "data/population.csv",
+      "title": "Denmark's population, births, deaths, marriages, divorces and migration, every year since 1901",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People living in Denmark on 1 January of the year (rounded to hundreds up to 1970). Greenland and the Faroe Islands are not included."
+          },
+          {
+            "name": "men",
+            "type": "integer",
+            "description": "Men and boys living in Denmark on 1 January."
+          },
+          {
+            "name": "women",
+            "type": "integer",
+            "description": "Women and girls living in Denmark on 1 January."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Babies born alive during the year."
+          },
+          {
+            "name": "births_boys",
+            "type": "integer",
+            "description": "Boys born alive during the year."
+          },
+          {
+            "name": "births_girls",
+            "type": "integer",
+            "description": "Girls born alive during the year."
+          },
+          {
+            "name": "birth_rate",
+            "type": "number",
+            "description": "Live births per 1,000 people."
+          },
+          {
+            "name": "total_fertility_rate",
+            "type": "number",
+            "description": "Children per woman: how many a woman would have in her lifetime at that year's birth rates by age (from 1973)."
+          },
+          {
+            "name": "births_outside_marriage",
+            "type": "integer",
+            "description": "Babies born alive to mothers who were not married, including those living with the father."
+          },
+          {
+            "name": "births_outside_marriage_pct",
+            "type": "number",
+            "description": "Babies born outside marriage as a percentage of live births."
+          },
+          {
+            "name": "stillbirths",
+            "type": "integer",
+            "description": "Babies born dead: after 28 weeks of pregnancy until 2004, after 22 weeks since. Blank from 2023."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the year."
+          },
+          {
+            "name": "deaths_men",
+            "type": "integer",
+            "description": "Deaths of men and boys."
+          },
+          {
+            "name": "deaths_women",
+            "type": "integer",
+            "description": "Deaths of women and girls."
+          },
+          {
+            "name": "death_rate",
+            "type": "number",
+            "description": "Deaths per 1,000 people."
+          },
+          {
+            "name": "infant_mortality_rate",
+            "type": "integer",
+            "description": "Deaths before the first birthday per 1,000 live births."
+          },
+          {
+            "name": "natural_change",
+            "type": "integer",
+            "description": "Births minus deaths. Calculated by DataHub."
+          },
+          {
+            "name": "immigrations",
+            "type": "integer",
+            "description": "People registered as moving to Denmark during the year, Danes coming home included (from 1928)."
+          },
+          {
+            "name": "emigrations",
+            "type": "integer",
+            "description": "People registered as moving out of Denmark during the year (from 1928). The 1955 figure is corrected from Statistics Denmark's printed table; see the README."
+          },
+          {
+            "name": "net_migration",
+            "type": "integer",
+            "description": "Immigrations minus emigrations (from 1928). Calculated by DataHub."
+          },
+          {
+            "name": "marriages",
+            "type": "integer",
+            "description": "Marriages during the year, same-sex couples included since 1989."
+          },
+          {
+            "name": "marriage_rate",
+            "type": "number",
+            "description": "Marriages per 1,000 people."
+          },
+          {
+            "name": "civil_marriages",
+            "type": "integer",
+            "description": "Marriages held as a civil ceremony (blank for 1970)."
+          },
+          {
+            "name": "divorces",
+            "type": "integer",
+            "description": "Divorces during the year."
+          },
+          {
+            "name": "divorces_per_100_marriages",
+            "type": "number",
+            "description": "Divorces during the year for every 100 marriages held the same year. Calculated by DataHub."
+          },
+          {
+            "name": "marriages_ended_by_death_of_wife",
+            "type": "integer",
+            "description": "Marriages ended during the year by the death of the wife."
+          },
+          {
+            "name": "marriages_ended_by_death_of_husband",
+            "type": "integer",
+            "description": "Marriages ended during the year by the death of the husband."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "births-deaths",
+      "title": "Denmark had 73,000 babies in 1901 and 59,000 in 2025, with more than twice as many people",
+      "description": "Babies born and people who died in Denmark each year since 1901. Births fell below deaths from 1981 to 1988, and again in 2022 and 2023.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "isValid(datum.births) && datum.births !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "births",
+              "deaths"
+            ],
+            "as": [
+              "measure",
+              "n"
+            ]
+          },
+          {
+            "calculate": "datum.measure == 'births' ? 'Births' : 'Deaths'",
+            "as": "series"
+          },
+          {
+            "calculate": "toNumber(datum.n)",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People a year",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    105000
+                  ]
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Births",
+                    "Deaths"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "series",
+                  "title": "Series"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "People",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'Births' && (datum.yr == 1901 || datum.yr == 1946 || datum.yr == 1983 || datum.yr == 2025)"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 45,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People a year",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    105000
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'Births' && datum.yr == 1901"
+              },
+              {
+                "calculate": "'1901: 73,000'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 0,
+              "dy": 20,
+              "align": "left",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People a year",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    105000
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'Births' && datum.yr == 1946"
+              },
+              {
+                "calculate": "'1946: 96,000'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 10,
+              "dy": -4,
+              "align": "left",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People a year",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    105000
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'Births' && datum.yr == 1983"
+              },
+              {
+                "calculate": "'1983: 51,000'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 0,
+              "dy": 18,
+              "align": "center",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People a year",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    105000
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'Births' && datum.yr == 2025"
+              },
+              {
+                "calculate": "'2025: 59,000'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 24,
+              "dy": -28,
+              "align": "right",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People a year",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    105000
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "births-outside-marriage",
+      "title": "More than half of Danish babies are born outside marriage, up from 7% in 1955",
+      "description": "Share of babies born alive in Denmark whose mother was not married. It includes couples who live together without being married.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "isValid(datum.births) && datum.births !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.births_outside_marriage_pct)",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Babies born outside marriage, % of births",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "% of births",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1901 || datum.yr == 1955 || datum.yr == 2025"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 45,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Babies born outside marriage, % of births",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1901"
+              },
+              {
+                "calculate": "'1901: 10%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 0,
+              "dy": -14,
+              "align": "left",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Babies born outside marriage, % of births",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1955"
+              },
+              {
+                "calculate": "'1955: 7%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 0,
+              "dy": -14,
+              "align": "center",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Babies born outside marriage, % of births",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "'2025: 53%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 22,
+              "dy": 20,
+              "align": "right",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1896,
+                    2034
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Babies born outside marriage, % of births",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
