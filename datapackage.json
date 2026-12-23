@@ -279,10 +279,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -369,10 +366,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -431,10 +425,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -497,10 +488,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -563,10 +551,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -603,7 +588,7 @@
             ],
             "mark": {
               "type": "text",
-              "dx": 24,
+              "dx": 6,
               "dy": -28,
               "align": "right",
               "fontSize": 12,
@@ -629,10 +614,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -710,10 +692,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -777,10 +756,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -838,10 +814,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -903,10 +876,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
@@ -942,7 +912,7 @@
             ],
             "mark": {
               "type": "text",
-              "dx": 22,
+              "dx": 6,
               "dy": 20,
               "align": "right",
               "fontSize": 12,
@@ -968,10 +938,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1896,
-                    2034
-                  ],
+                  "domainMin": 1896,
                   "nice": false
                 }
               },
