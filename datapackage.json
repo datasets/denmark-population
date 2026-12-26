@@ -400,7 +400,7 @@
             "mark": {
               "type": "text",
               "dx": 0,
-              "dy": 20,
+              "dy": -24,
               "align": "left",
               "fontSize": 12,
               "fontWeight": 600,
@@ -582,15 +582,15 @@
                 "filter": "datum.series == 'Births' && datum.yr == 2025"
               },
               {
-                "calculate": "'2025: 59,000'",
+                "calculate": "['59,000', 'in 2025']",
                 "as": "lab"
               }
             ],
             "mark": {
               "type": "text",
-              "dx": 6,
-              "dy": -28,
-              "align": "right",
+              "dx": 7,
+              "dy": -6,
+              "align": "left",
               "fontSize": 12,
               "fontWeight": 600,
               "color": "#111827"
